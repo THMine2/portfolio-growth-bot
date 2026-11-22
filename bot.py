@@ -60,6 +60,21 @@ class RoleView(discord.ui.View):
             await interaction.user.add_roles(role)
             await interaction.response.send_message(f"Du hast die Rolle **{role.name}** erhalten!", ephemeral=True)
 
+    # Button 3: Live Trade (Grün)
+    @discord.ui.button(label="Live Trade", style=discord.ButtonStyle.green, custom_id="role_btn_livetrade")
+    async def livetrade_button(self, interaction: discord.Interaction, button: discord.ui.Button):
+        LIVETRADE_ROLE_ID = 1574016459355721729
+        role = interaction.guild.get_role(LIVETRADE_ROLE_ID)
+        if not role:
+            return await interaction.response.send_message("Fehler: Rolle wurde auf dem Server nicht gefunden.", ephemeral=True)
+            
+        if role in interaction.user.roles:
+            await interaction.user.remove_roles(role)
+            await interaction.response.send_message(f"Dir wurde die Rolle **{role.name}** entfernt.", ephemeral=True)
+        else:
+            await interaction.user.add_roles(role)
+            await interaction.response.send_message(f"Du hast die Rolle **{role.name}** erhalten!", ephemeral=True)
+
 @bot.event
 async def on_ready():
     # Registriert die Buttons im internen Speicher des Bots, damit sie persistent bleiben
