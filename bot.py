@@ -122,7 +122,11 @@ async def setup_ping_roles(ctx):
     await ctx.send(embed=embed, view=RoleView())
     await ctx.message.delete()
 
-# --- SMALL TEST COMMAND (Changed from !hallo to !hello) ---
+# --- SMALL TEST COMMAND ---
 @bot.command()
 async def hello(ctx):
     await ctx.send(f'Hello {ctx.author.name}! I am working properly!')
+
+# --- START THE BOT ---
+token = os.environ.get("DISCORD_TOKEN") or os.environ.get("TOKEN")
+bot.run(token)
